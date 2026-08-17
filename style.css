@@ -1,7 +1,14 @@
-@import url('https://fonts.googleapis.com/css?family=Lato&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 
 :root {
-  --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  /* Softer, more modern shadow */
+  --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --primary-color: #6366f1; /* Modern indigo */
+  --primary-hover: #4f46e5;
+  --success-color: #10b981; /* Brighter emerald green */
+  --danger-color: #ef4444;  /* Brighter coral red */
+  --bg-color: #f8fafc;
+  --text-main: #334155;
 }
 
 * {
@@ -9,15 +16,16 @@
 }
 
 body {
-  background-color: #f7f7f7;
+  background-color: var(--bg-color);
+  color: var(--text-main);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
   margin: 0;
-  font-family: 'Lato', sans-serif;
-  font-size: 18px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px; /* Slightly scaled down for elegance */
 }
 
 .container {
@@ -26,19 +34,25 @@ body {
 }
 
 h1 {
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   margin: 0;
+  font-weight: 600;
+  color: #1e293b;
 }
 
 h3 {
-  border-bottom: 1px solid #bbb;
+  border-bottom: 2px solid #e2e8f0;
   padding-bottom: 10px;
   margin: 40px 0 10px;
+  font-weight: 500;
 }
 
 h4 {
   margin: 0;
   text-transform: uppercase;
+  font-weight: 500;
+  font-size: 14px;
+  color: #64748b;
 }
 
 .inc-exp-container {
@@ -48,6 +62,7 @@ h4 {
   display: flex;
   justify-content: space-between;
   margin: 20px 0;
+  border-radius: 12px; /* Added rounded corners */
 }
 
 .inc-exp-container > div {
@@ -56,49 +71,69 @@ h4 {
 }
 
 .inc-exp-container > div:first-of-type {
-  border-right: 1px solid #dedede;
+  border-right: 1px solid #e2e8f0;
 }
 
 .money {
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: 1px;
   margin: 5px 0;
+  font-weight: 600;
 }
 
 .money.plus {
-  color: #2ecc71;
+  color: var(--success-color);
 }
 
 .money.minus {
-  color: #c0392b;
+  color: var(--danger-color);
 }
 
 label {
   display: inline-block;
   margin: 10px 0;
+  font-weight: 500;
 }
 
 input[type='text'],
 input[type='number'] {
-  border: 1px solid #dedede;
-  border-radius: 2px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px; /* Rounded inputs */
   display: block;
   font-size: 16px;
-  padding: 10px;
+  padding: 12px; /* Slightly more padding */
   width: 100%;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+/* Added focus states for inputs */
+input[type='text']:focus,
+input[type='number']:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
 .btn {
   cursor: pointer;
-  background-color: #9c88ff;
+  background-color: var(--primary-color);
   box-shadow: var(--box-shadow);
   color: #fff;
   border: 0;
   display: block;
   font-size: 16px;
-  margin: 10px 0 30px;
-  padding: 10px;
+  font-weight: 500;
+  margin: 20px 0 30px;
+  padding: 12px;
   width: 100%;
+  border-radius: 6px;
+  transition: all 0.3s ease; /* Smooth hover transition */
+}
+
+.btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px); /* Slight lift effect on hover */
 }
 
 .btn:focus,
@@ -115,38 +150,50 @@ input[type='number'] {
 .list li {
   background-color: #fff;
   box-shadow: var(--box-shadow);
-  color: #333;
+  color: var(--text-main);
   display: flex;
   justify-content: space-between;
   position: relative;
-  padding: 10px;
+  padding: 12px 15px;
   margin: 10px 0;
+  border-radius: 6px; /* Rounded list items */
+  transition: transform 0.2s ease;
+}
+
+.list li:hover {
+  transform: scale(1.02); /* Slight scale on hover for interactivity */
 }
 
 .list li.plus {
-  border-right: 5px solid #2ecc71;
+  border-right: 6px solid var(--success-color);
 }
 
 .list li.minus {
-  border-right: 5px solid #c0392b;
+  border-right: 6px solid var(--danger-color);
 }
 
 .delete-btn {
   cursor: pointer;
-  background-color: #e74c3c;
+  background-color: var(--danger-color);
   border: 0;
   color: #fff;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 20px;
-  padding: 2px 5px;
+  padding: 5px 8px;
   position: absolute;
   top: 50%;
   left: 0;
   transform: translate(-100%, -50%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: all 0.3s ease;
+  border-radius: 4px 0 0 4px; /* Curve the left side of the delete button */
 }
 
 .list li:hover .delete-btn {
   opacity: 1;
+  transform: translate(-100%, -50%); /* Keep it neatly positioned */
+}
+
+.delete-btn:hover {
+  background-color: #dc2626; /* Darker red on hover */
 }
