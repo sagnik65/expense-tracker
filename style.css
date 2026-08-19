@@ -43,6 +43,8 @@ body {
 .container {
   margin: 30px auto;
   width: 400px;
+  max-width: 400px;
+  padding: 0 15px;
 }
 
 h1 {
@@ -185,23 +187,13 @@ input[type='number']:focus {
 }
 
 .delete-btn {
-  cursor: pointer;
-  background-color: var(--danger-color);
-  border: 0;
-  color: #fff;
-  font-size: 18px;
-  line-height: 20px;
-  padding: 5px 8px;
   position: absolute;
   top: 50%;
   left: 0;
   transform: translate(-100%, -50%);
-  opacity: 0;
-  transition: all 0.3s ease;
-  border-radius: 4px 0 0 4px; /* Curve the left side of the delete button */
 }
 
-.list li:hover .delete-btn {
+.list li: hover .delete-btn {
   opacity: 1;
   transform: translate(-100%, -50%); /* Keep it neatly positioned */
 }
