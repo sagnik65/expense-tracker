@@ -25,7 +25,6 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
   
-}
 
 body {
   background-color: var(--bg-color);
@@ -193,7 +192,7 @@ input[type='number']:focus {
   transform: translate(-100%, -50%);
 }
 
-.list li: hover .delete-btn {
+.list li:hover .delete-btn {
   opacity: 1;
   transform: translate(-100%, -50%); /* Keep it neatly positioned */
 }
