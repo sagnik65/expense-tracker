@@ -20,3 +20,14 @@ Transactions and the monthly budget are stored in the browser's local storage on
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Browser Local Storage
+
+## Install on your phone
+
+Spendwise is a Progressive Web App (PWA). After the GitHub Pages site finishes deploying, open:
+
+https://sagnik65.github.io/expense-tracker/
+
+- **Android (Chrome):** Tap **Install app** inside Spendwise, or open the browser menu and choose **Install app** / **Add to Home screen**.
+- **iPhone/iPad (Safari):** Tap **Share**, choose **Add to Home Screen**, then tap **Add**.
+
+After the first successful load, the app shell is cached so the dashboard can open offline. Your transaction data stays in that browser's local storage. It does not automatically sync between devices, so export CSV backups regularly.
