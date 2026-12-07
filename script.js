@@ -148,3 +148,34 @@
   $("today-label").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase();
   render();
 })();
+  // Install Spendwise as an app on supported mobile and desktop browsers.
+  let deferredInstallPrompt = null;
+  const installButton = $("install-app");
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (installButton) installButton.textContent = "↓ Install app";
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    if (installButton) installButton.textContent = "✓ Installed";
+    toast("Spendwise is installed on your device");
+  });
+  if (installButton) installButton.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === "accepted") installButton.textContent = "✓ Installed";
+      deferredInstallPrompt = null;
+      return;
+    }
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      alert("To install Spendwise on your iPhone or iPad:\n\n1. Open this page in Safari.\n2. Tap the Share button.\n3. Choose 'Add to Home Screen'.\n4. Tap Add.\n\nYou can then open Spendwise like a regular app.");
+    } else if (window.matchMedia("(display-mode: standalone)").matches) {
+      toast("Spendwise is already running as an app");
+    } else {
+      alert("To install Spendwise:\n\nOpen your browser menu (⋮) and choose 'Install app' or 'Add to Home screen'.");
+    }
+  });
