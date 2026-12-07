@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#0b1020">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n  <meta name="apple-mobile-web-app-title" content="Spendwise">\n  <link rel="manifest" href="manifest.webmanifest">\n  <link rel="icon" href="icons/spendwise.svg" type="image/svg+xml">\n  <link rel="apple-touch-icon" href="icons/spendwise.svg">
   <meta name="description" content="A simple, private personal finance dashboard to track income, expenses and monthly budgets.">
   <title>Spendwise — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
     <main class="main-content" id="overview">
       <header class="topbar">
         <div><div class="eyebrow" id="today-label">PERSONAL FINANCE</div><h1>Good to see you<span class="heading-period">.</span></h1><p class="subheading">Here's what's happening with your money.</p></div>
-        <div class="top-actions"><button class="icon-button" id="export-btn" title="Export transactions as CSV" aria-label="Export CSV">⇩</button><button class="primary-button" id="open-add">＋ <span>Add transaction</span></button></div>
+        <div class="top-actions"><button class="icon-button" id="export-btn" title="Export transactions as CSV" aria-label="Export CSV">⇩</button><button class="install-button" id="install-app" type="button">↓ Install app</button><button class="primary-button" id="open-add">＋ <span>Add transaction</span></button></div>
       </header>
 
       <section class="summary-grid" aria-label="Financial summary">
@@ -94,6 +94,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <script src="script.js"></script>\n  <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("Offline support unavailable:", err))); }</script>
 </body>
 </html>
