@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Spendwise — Personal Finance Tracker",
+  "short_name": "Spendwise",
+  "description": "Track income, expenses and monthly budgets privately on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "icons/spendwise.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
