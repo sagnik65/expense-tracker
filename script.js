@@ -13,7 +13,7 @@
   const money = new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2});
   const dateFmt = new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric"});
   const monthKey = (date) => date.slice(0,7);
-  const today = () => new Date().toISOString().slice(0,10);
+  const today = () => { const now = new Date(); return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10); };
   let transactions = loadTransactions();
   let selectedKind = "expense";
   let monthlyBudget = Number(localStorage.getItem(BUDGET_KEY)) || 10000;
